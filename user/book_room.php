@@ -51,7 +51,7 @@ if (isset($_POST['submit_booking'])) {
             // 3. Insert ke Database
             $query_insert = "INSERT INTO bookings (user_id, room_id, event_name, event_date, start_time, end_time, attendees, keterangan, status) 
                              VALUES ('$user_id', '$room_id', '$event_name', '$event_date', '$start_time', '$end_time', '$attendees', '$keterangan', 'pending')";
-            
+
             if (mysqli_query($conn, $query_insert)) {
                 $msg_type = "success";
                 $msg_text = "Pengajuan berhasil dikirim! Silakan tunggu persetujuan Admin.";
@@ -65,16 +65,16 @@ if (isset($_POST['submit_booking'])) {
 ?>
 
 <div class="flex min-h-screen bg-gray-50">
-    
+
     <?php include '../components/sidebar.php'; ?>
 
     <main class="flex-1 md:ml-64 p-4 md:p-8">
-        
+
         <?php if ($msg_text): ?>
-            <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)" 
-                 class="fixed top-5 right-5 z-50 transform transition-all duration-500 px-6 py-4 rounded-lg shadow-lg flex items-center gap-3
+            <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)"
+                class="fixed top-5 right-5 z-50 transform transition-all duration-500 px-6 py-4 rounded-lg shadow-lg flex items-center gap-3
                  <?= $msg_type == 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white' ?>">
-                
+
                 <i class="fa-solid <?= $msg_type == 'success' ? 'fa-circle-check' : 'fa-triangle-exclamation' ?> text-xl"></i>
                 <div>
                     <h4 class="font-bold"><?= $msg_type == 'success' ? 'Berhasil!' : 'Gagal!' ?></h4>
@@ -88,9 +88,9 @@ if (isset($_POST['submit_booking'])) {
             <p class="text-gray-500 text-sm">Isi formulir berikut untuk mengajukan peminjaman.</p>
         </div>
 
-        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 md:p-8 max-w-4xl">
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 md:p-8">
             <form action="" method="POST" class="space-y-6">
-                
+
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                         <label class="block text-sm font-semibold text-gray-700 mb-2">Nama Kegiatan</label>
@@ -159,4 +159,5 @@ if (isset($_POST['submit_booking'])) {
     </main>
 </div>
 </body>
+
 </html>
